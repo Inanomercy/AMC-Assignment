@@ -1,0 +1,373 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Burger Hub',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepOrange,
+        ),
+        scaffoldBackgroundColor: const Color(0xFFFFF8F0),
+        useMaterial3: true,
+      ),
+      home: const BurgerMenuScreen(),
+    );
+  }
+}
+
+class BurgerMenuScreen extends StatefulWidget {
+  const BurgerMenuScreen({super.key});
+
+  @override
+  State<BurgerMenuScreen> createState() =>
+      _BurgerMenuScreenState();
+}
+
+class _BurgerMenuScreenState extends State<BurgerMenuScreen> {
+  String selectedPage = 'Home';
+  int quantity = 0;
+
+  final GlobalKey<ScaffoldState> scaffoldKey =
+      GlobalKey<ScaffoldState>();
+
+  void selectPage(String page) {
+    setState(() {
+      selectedPage = page;
+    });
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: scaffoldKey,
+
+      appBar: AppBar(
+        backgroundColor: Colors.deepOrange,
+        foregroundColor: Colors.white,
+        title: Text('Burger Hub - $selectedPage'),
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          tooltip: 'Open Burger Menu',
+          onPressed: () {
+            scaffoldKey.currentState?.openDrawer();
+          },
+        ),
+      ),
+
+      drawer: Drawer(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.only(
+                top: 55,
+                bottom: 25,
+                left: 20,
+              ),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.deepOrange,
+                    Colors.orange,
+                  ],
+                ),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 30,
+                    backgroundColor: Colors.white,
+                    child: Icon(
+                      Icons.fastfood,
+                      color: Colors.deepOrange,
+                      size: 35,
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  Text(
+                    'Burger Hub',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    'Material UI Menu',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                ],
+              ),
+            ),
+            drawerItem('Home', Icons.home),
+            drawerItem('Menu', Icons.restaurant_menu),
+            drawerItem('Orders', Icons.receipt_long),
+            drawerItem('Profile', Icons.person),
+            drawerItem('Settings', Icons.settings),
+          ],
+        ),
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [
+                    Colors.deepOrange,
+                    Colors.orange,
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Welcome to Burger Hub! 🍔',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Fresh burgers, happy moments!',
+                          style: TextStyle(
+                            color: Colors.white70,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.lunch_dining,
+                    size: 55,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 22),
+
+            const Text(
+              'Our Features',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.deepOrange,
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            Row(
+              children: [
+                featureCard(Icons.menu, 'Burger Menu'),
+                const SizedBox(width: 8),
+                featureCard(Icons.widgets, 'Material Body'),
+                const SizedBox(width: 8),
+                featureCard(Icons.touch_app, 'Icon Button'),
+              ],
+            ),
+
+            const SizedBox(height: 22),
+
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Column(
+                children: [
+                  const Text(
+                    'Order Quantity',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.deepOrange,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton.filled(
+                        onPressed: () {
+                          setState(() {
+                            if (quantity > 0) quantity--;
+                          });
+                        },
+                        icon: const Icon(Icons.remove),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 25,
+                        ),
+                        child: Text(
+                          '$quantity',
+                          style: const TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.deepOrange,
+                          ),
+                        ),
+                      ),
+                      IconButton.filled(
+                        onPressed: () {
+                          setState(() {
+                            quantity++;
+                          });
+                        },
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Center(
+              child: Text(
+                'Current Page: $selectedPage',
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: Colors.deepOrange,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.deepOrange,
+        foregroundColor: Colors.white,
+        tooltip: 'Open Chat',
+        onPressed: () {
+          final controller = TextEditingController();
+
+          showDialog(
+            context: context,
+            builder: (dialogContext) {
+              return AlertDialog(
+                title: const Text('Burger Hub Chat 🍔'),
+                content: TextField(
+                  controller: controller,
+                  decoration: const InputDecoration(
+                    hintText: 'Type your message...',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      controller.dispose();
+                    },
+                    child: const Text('Close'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      final message = controller.text.trim();
+
+                      if (message.isNotEmpty) {
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'BurgerBot: "$message" received!',
+                            ),
+                          ),
+                        );
+                      }
+
+                      Navigator.pop(dialogContext);
+                      controller.dispose();
+                    },
+                    child: const Text('Send'),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+        child: const Icon(Icons.chat),
+      ),
+    );
+  }
+
+  Widget drawerItem(String title, IconData icon) {
+    final selected = selectedPage == title;
+
+    return ListTile(
+      leading: Icon(
+        icon,
+        color: Colors.deepOrange,
+      ),
+      title: Text(title),
+      selected: selected,
+      selectedTileColor: Colors.orange.shade100,
+      onTap: () => selectPage(title),
+    );
+  }
+
+  Widget featureCard(IconData icon, String label) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          vertical: 18,
+          horizontal: 5,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              size: 28,
+              color: Colors.deepOrange,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: Colors.deepOrange,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
